@@ -107,9 +107,10 @@ main{padding-block:44px 80px}
 /* capa automática quando não tem print */
 .cover{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cover-ink);background:
   radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--cover-dim) 35%,transparent) 1px,transparent 0) 0 0/16px 16px,var(--cover)}
-.cover .ttl{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.05;max-width:16ch}
+.cover{overflow:hidden;gap:10px}
+.cover .ttl{font-family:var(--f-display);font-weight:800;font-size:clamp(19px,1.9vw,24px);line-height:1.08;max-width:18ch}
 .lineage{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-mono);font-size:11px}
-.lineage span{border:1px solid color-mix(in srgb,var(--cover-dim) 60%,transparent);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.lineage span{border:1px solid color-mix(in srgb,var(--cover-dim) 60%,transparent);padding:3px 7px;border-radius:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .lineage em{font-style:normal;color:var(--accent)}
 
 /* detalhe */
@@ -146,6 +147,8 @@ main{padding-block:44px 80px}
 .result li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--accent)}
 .aside{display:flex;flex-direction:column;gap:26px;align-self:start;position:sticky;top:90px}
 .aside h4{margin:0 0 10px}
+.interno{padding:14px 16px;border-radius:var(--r);border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft)}
+.interno p{font-size:14px;color:var(--muted)}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
 .stack span{font-family:var(--f-mono);font-size:12px;padding:4px 9px;border-radius:6px;background:var(--sunk);color:var(--ink);border:1px solid var(--line)}
 .aside .btns{flex-direction:column}
@@ -259,7 +262,7 @@ const LINK_LABEL = { dashboard: "Ver ao vivo", github: "Código no GitHub", case
 
 /* capa automática: título + fluxo do pipeline */
 function coverHTML(p){
-  const f = (p.fluxo || []).slice(0, 5).map(s => `<span>${esc(s)}</span>`).join("<em>→</em>");
+  const f = (p.fluxo || []).slice(0, 3).map(s => `<span>${esc(s)}</span>`).join("<em>→</em>");
   return `<div class="cover"><div class="eyebrow" style="color:var(--cover-dim)">${esc(p.categoria)}</div><div class="ttl">${esc(p.titulo)}</div><div class="lineage">${f}</div></div>`;
 }
 function mediaHTML(p, cls){
@@ -366,7 +369,7 @@ function renderProjeto(id){
       </div>
       <div class="d-num"><b>${esc(p.numero.valor)}</b><span>${esc(p.numero.rotulo)}</span></div>
     </div>
-    <div class="shot ${p.imagemFit === "contain" ? "contain" : ""}">${mediaHTML(p)}</div>
+    ${p.imagem ? `<div class="shot ${p.imagemFit === "contain" ? "contain" : ""}">${mediaHTML(p)}</div>` : ""}
     <div class="d-body">
       <div class="d-main">
         <section><h2>Contexto</h2><p>${esc(p.contexto)}</p></section>
@@ -379,7 +382,7 @@ function renderProjeto(id){
         <section><h2>Resultado</h2><ul class="result">${p.resultado.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
       </div>
       <aside class="aside">
-        <div><h4 class="eyebrow">Links</h4><div class="btns">${links}</div></div>
+        ${links ? `<div><h4 class="eyebrow">Links</h4><div class="btns">${links}</div></div>` : ""}${p.interno ? `<div class="interno"><h4 class="eyebrow">Projeto interno</h4><p>Feito para uma operação comercial real. O código e os dados não são públicos, então aqui fica a montagem e as decisões. Os detalhes técnicos eu mostro em entrevista.</p></div>` : ""}
         <div><h4 class="eyebrow">Stack</h4><div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
       </aside>
     </div>
