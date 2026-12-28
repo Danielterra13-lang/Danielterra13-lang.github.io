@@ -8,7 +8,7 @@
 const PERFIL = {
   nome: "Daniel Terra",
   apelido: "Dani",
-  cargo: "Revenue Operations · Dados · Automação",
+  cargo: "Planejamento Comercial · Dados · Automação",
   local: "Vespasiano, MG",
   linkedin: "https://www.linkedin.com/in/daniel-terra-0494711bb/",
   github: "https://github.com/Danielterra13-lang",
@@ -20,12 +20,69 @@ const PERFIL = {
   whatsapp: "",
   whatsappMensagem: "Oi, Dani! Vi seu portfólio e queria conversar.",
   resumo:
-    "Atuo entre operações, dados e automação. Estruturo indicadores, construo dashboards executivos, cuido da arquitetura do CRM e automatizo processos. Na prática, pego processo complexo e transformo em fluxo simples, medido e fácil de escalar.",
+    "Atuo entre a área comercial, os dados e a automação. Defino indicadores e metas, construo dashboards executivos, modelo dados e automatizo processos. Na prática, pego processo complexo e transformo em fluxo simples, medido e fácil de escalar.",
 };
+
+// Áreas da aba Projetos, na ordem em que aparecem. Todo projeto tem uma "area".
+// area: "app" manda o item para a aba Aplicativos.
+const AREAS = [
+  { id: "revops", nome: "RevOps e CRM", texto: "Funil, carteira e CRM de operações comerciais reais." },
+  { id: "engenharia", nome: "Engenharia de dados", texto: "Pipelines que coletam, tratam e publicam dados." },
+  { id: "bi", nome: "BI e dashboards", texto: "Painéis para acompanhar resultado e decidir." },
+  { id: "automacao", nome: "Automação e IA", texto: "Fluxos que tiram trabalho manual do caminho." },
+];
 
 const PROJETOS = [
   {
+    id: "canhoto",
+    area: "app",
+    titulo: "Canhoto",
+    categoria: "App · Financeiro",
+    ano: "2026",
+    destaque: true,
+    imagem: "img/canhoto.jpg",
+    resumo:
+      "Comprovante não é dinheiro na conta. O Canhoto lê prints, fotos e PDFs de pagamento com IA, cruza com as notas em aberto e com o extrato do banco, e deixa para a pessoa só o que precisa de decisão.",
+    numero: { valor: "221 de 222", rotulo: "pagamentos lançados no teste, todos com data, valor e pagador certos" },
+    stack: ["JavaScript", "IA (Claude)", "OFX e CSV", "SheetJS", "PDF.js", "HTML/CSS"],
+    links: { demo: "canhoto/" },
+    cta: {
+      titulo: "Sua empresa confere pagamento na mão?",
+      texto: "Eu adapto o Canhoto ao seu processo: banco, planilha de notas e regras. Me conta como é a sua rotina hoje.",
+    },
+    contexto:
+      "Pequena empresa recebe comprovante por WhatsApp, em print, foto e PDF. Alguém abre um por um, digita numa planilha e dá a venda como paga, muitas vezes sem olhar o banco. É aí que passam o Pix agendado, o comprovante repetido e o falso. O app nasceu do projeto Aurora, uma distribuidora fictícia com 230 comprovantes, e a demonstração usa só dados inventados.",
+    fluxo: [
+      "Notas a receber (planilha, XML, PDF, foto ou digitada)",
+      "Comprovantes em lote (print, foto ou PDF)",
+      "IA extrai pagador, valor, data e código da transação",
+      "Cruzamento com a nota e com o extrato (OFX ou CSV)",
+      "Fila só com o que precisa de decisão",
+      "Excel do período: o que bate e o que não bate",
+    ],
+    decisoes: [
+      { t: "A IA lê, a regra decide", d: "O modelo só transforma imagem em dado. Quem diz se está pago é uma regra fixa, que mostra o motivo na tela. Dá para auditar, e o mesmo caso tem sempre a mesma resposta." },
+      { t: "Arquivo do extrato em vez de integração bancária", d: "OFX e CSV todo banco costuma ter, não custam nada e não pedem senha. Integração direta traz contrato, custo e responsabilidade com dado, então só entra se um cliente precisar." },
+      { t: "\"Não\" é diferente de \"não sei\"", d: "Se não há extrato do período, o pagamento fica como \"sem extrato\". E o que foi pago no fim do mês pode cair no seguinte, então o app procura até três dias depois." },
+      { t: "O que não combina fica de fora", d: "O extrato tem resgate, estorno e transferência própria. Só entra o crédito que bate com um comprovante. O resto aparece numa lista separada para a pessoa escolher." },
+      { t: "Tudo no navegador", d: "Notas, extrato e lançamentos ficam no computador de quem usa. Só a imagem vai para a IA. Serve bem para validar a ideia; para equipe, o próximo passo é login e banco de dados." },
+    ],
+    bugs: [
+      { t: "Nota ligada ao cliente errado", d: "Dois pagamentos de R$ 1.890,00 e o app sugeriu a nota de outro cliente. Agora o valor sozinho não basta: a data precisa ser próxima e a tela avisa que é palpite." },
+      { t: "Dezenas de lançamentos estranhos no extrato real", d: "No primeiro teste com uma conta de verdade, todas as entradas viraram pagamento de cliente, com CPF mascarado e nome do banco junto. Separei o que é cliente do que não é e passei a extrair só o nome." },
+      { t: "Caracteres invisíveis no código da transação", d: "36 códigos vieram com um espaço que não aparece na tela. Dois códigos iguais pareciam diferentes e a checagem de repetidos podia falhar. Hoje o código é limpo antes de comparar." },
+      { t: "Um comprovante ficou de fora sem aviso", d: "Só apareceu quando comparei com o gabarito, linha por linha. O app agora mantém na tela qualquer arquivo que não foi lido e avisa quantos faltam." },
+    ],
+    resultado: [
+      "221 dos 222 pagamentos do gabarito lançados, a partir de uma pasta com 230 arquivos",
+      "Nos 221, data, valor e pagador bateram com a planilha conferida",
+      "Cinco clientes com nome escrito de outro jeito identificados e unificados",
+      "Ciclo completo testado também com um Pix e um extrato reais",
+    ],
+  },
+  {
     id: "anac",
+    area: "engenharia",
     titulo: "Malha aérea brasileira",
     categoria: "Engenharia de dados",
     ano: "2026",
@@ -70,6 +127,7 @@ const PROJETOS = [
   },
   {
     id: "hubspot",
+    area: "revops",
     titulo: "Painel do funil B2G via API do HubSpot",
     categoria: "RevOps · Automação",
     ano: "2026",
@@ -114,6 +172,7 @@ const PROJETOS = [
   },
   {
     id: "score-prontidao",
+    area: "revops",
     titulo: "Score de prontidão para contas perdidas",
     categoria: "RevOps · IA aplicada",
     ano: "2026",
@@ -157,6 +216,7 @@ const PROJETOS = [
   },
   {
     id: "balanceamento",
+    area: "revops",
     titulo: "Balanceamento de carteira comercial",
     categoria: "RevOps · CRM",
     ano: "2026",
@@ -201,6 +261,7 @@ const PROJETOS = [
   },
   {
     id: "terracode",
+    area: "bi",
     titulo: "Painel comercial em Power BI",
     categoria: "Business Intelligence",
     ano: "2026",
@@ -246,6 +307,7 @@ const PROJETOS = [
   },
   {
     id: "pipeline-municipal",
+    area: "engenharia",
     titulo: "Enriquecimento de dados municipais",
     categoria: "ETL · Python",
     ano: "2026",
@@ -285,6 +347,7 @@ const PROJETOS = [
   },
   {
     id: "nba",
+    area: "engenharia",
     titulo: "NBA Dashboard 2025-26",
     categoria: "Dados · Postgres",
     ano: "2026",
@@ -321,6 +384,7 @@ const PROJETOS = [
   },
   {
     id: "gestao-revops",
+    area: "app",
     titulo: "Gestão de ações de RevOps",
     categoria: "Produto · Supabase",
     ano: "2026",
@@ -352,6 +416,7 @@ const PROJETOS = [
   },
   {
     id: "feedback-cs",
+    area: "automacao",
     titulo: "Painel de feedback de CS",
     categoria: "Dashboard · Automação",
     ano: "2026",
@@ -384,6 +449,7 @@ const PROJETOS = [
   },
   {
     id: "rh-n8n",
+    area: "automacao",
     titulo: "Pipeline de RH com n8n",
     categoria: "Automação · BI",
     ano: "2026",
@@ -424,6 +490,7 @@ const PROJETOS = [
   },
   {
     id: "aurora",
+    area: "bi",
     titulo: "Conciliação de recebimentos",
     categoria: "Dados · Finanças",
     ano: "2026",
@@ -461,6 +528,7 @@ const PROJETOS = [
   },
   {
     id: "powerbi-ia",
+    area: "bi",
     titulo: "Vendas em Power BI com IA",
     categoria: "Business Intelligence",
     ano: "2026",
@@ -491,6 +559,7 @@ const PROJETOS = [
   },
   {
     id: "app-vendas",
+    area: "app",
     titulo: "Aplicativo de vendas",
     categoria: "App · Python",
     ano: "2026",
@@ -572,10 +641,11 @@ const FERRAMENTAS = [
 
 const SOBRE = {
   texto: [
-    "Sou o Daniel, mas todo mundo me chama de Dani. Hoje trabalho como Revenue Operations na Letrus, numa operação comercial que vende para o setor público. No dia a dia cuido de indicadores, dashboards para a diretoria, governança do HubSpot e dos pipelines de dados que alimentam o CRM.",
-    "Comecei como estagiário na B2Card e fui parar em Sales Ops. Depois passei por BI, analytics e automação, em operações B2B, B2C e B2G. Mudam os processos, mas o trabalho é parecido: organizar o CRM, medir o que importa e automatizar o que dá. Estou na pós em Análise de Dados e IA e o caminho que quero seguir é engenharia de dados e analytics engineering.",
+    "Sou o Daniel, mas todo mundo me chama de Dani. Hoje trabalho com planejamento e estratégia comercial na Remessa Online. Analiso os dados comerciais que apoiam o planejamento, cuido de indicadores e metas, junto as fontes com SQL e automatizo relatórios, sempre perto das áreas de negócio e da liderança.",
+    "Comecei como estagiário na B2Card e fui parar em Sales Ops. Depois passei por BI, analytics e automação e, mais recentemente, por Revenue Operations na Letrus, numa operação que vende para o setor público. Já trabalhei com B2B, B2C e B2G. Mudam os processos, mas o trabalho é parecido: organizar a operação, medir o que importa e automatizar o que dá.",
+    "Estou na pós em Análise de Dados e IA, e o que mais gosto é de construir: pipeline, dashboard e, de uns tempos para cá, aplicativo que resolve um problema chato do dia a dia de uma empresa.",
   ],
-  trajetoria: ["Letrus", "Comunica.In", "Rocketseat", "Grupo Livemed", "Aceleradora WebFit", "B2Card"],
+  trajetoria: ["Remessa Online (atual)", "Letrus", "Comunica.In", "Rocketseat", "Grupo Livemed", "Aceleradora WebFit", "B2Card"],
   formacao: [
     "Pós em Análise de Dados e IA (cursando)",
     "Gestão Comercial, Senac Minas",
