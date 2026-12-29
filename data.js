@@ -124,7 +124,7 @@ const PROJETOS = [
       "Demonstração aberta, com 57 contatos e 63 negócios fictícios para mexer",
       "Leitura de planilha em Excel ou CSV, com colunas em qualquer ordem",
       "CNPJ validado, inclusive no formato novo, com letras",
-      "Versão em Google Sheets instalada numa conta real, com envio de e-mail para o cliente",
+      "Versão em Google Sheets testada numa conta real: e-mail para o cliente e aviso diário para o vendedor funcionando",
     ],
   },
   {

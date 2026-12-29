@@ -84,7 +84,7 @@ const EN = {
         "Open demo with 57 fictional contacts and 63 deals to play with",
         "Reads Excel or CSV files with columns in any order",
         "Validates the Brazilian company tax ID (CNPJ), including the new format with letters",
-        "Google Sheets version installed on a real account, sending email to customers",
+        "Google Sheets version tested on a real account: customer emails and the daily alert to the salesperson both working",
       ],
     },
     anac: {
