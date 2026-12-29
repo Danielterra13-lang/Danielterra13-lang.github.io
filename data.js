@@ -81,6 +81,52 @@ const PROJETOS = [
     ],
   },
   {
+    id: "fregues",
+    area: "app",
+    titulo: "Freguês",
+    categoria: "App · Vendas",
+    ano: "2026",
+    destaque: true,
+    imagem: "img/fregues.jpg",
+    resumo:
+      "Muita empresa pequena controla cliente em planilha e perde venda porque esqueceu de retornar. O Freguês recebe essa planilha, organiza leads e clientes e mostra quem chamar hoje, com a mensagem pronta.",
+    numero: { valor: "0 duplicados", rotulo: "ao subir a mesma planilha de exemplo duas vezes: o app atualiza em vez de repetir" },
+    stack: ["JavaScript", "Google Apps Script", "Google Sheets", "IA (Claude e Gemini)", "SheetJS", "HTML/CSS"],
+    links: { demo: "fregues/" },
+    cta: {
+      titulo: "Seus clientes estão numa planilha?",
+      texto: "Eu adapto o Freguês à sua empresa: nome, cores, etapas de venda, campos e mensagens. Me conta como você acompanha suas vendas hoje.",
+    },
+    contexto:
+      "Trabalho com CRM há anos e vejo a mesma cena em empresa pequena: a ferramenta grande é cara ou complicada, então tudo volta para a planilha. Ela guarda os nomes, mas não avisa que um orçamento está parado há nove dias. O Freguês fica no meio do caminho: o que um CRM tem de essencial, sem meses de implantação. A demonstração usa uma marcenaria fictícia, e dá para mexer em tudo.",
+    fluxo: [
+      "Planilha antiga, conversa colada ou cadastro na mão",
+      "Reconhecimento das colunas e junção dos repetidos",
+      "Funil com etapas criadas pela própria empresa",
+      "Lista do dia: quem chamar e o que falar",
+      "Negócio ganho transforma o lead em cliente",
+      "Conversão, ciclo, tempo por etapa e previsão",
+    ],
+    decisoes: [
+      { t: "A porta de entrada é a planilha", d: "Ninguém quer digitar tudo de novo. O app lê a planilha como ela está, acha a linha de títulos, junta quem aparece duas vezes e mostra o resultado antes de salvar." },
+      { t: "A primeira tela é uma lista, não um gráfico", d: "O dono não abre o app para ver painel. Abre para saber quem precisa de retorno. Por isso a lista vem ordenada pelo valor em jogo." },
+      { t: "Etapa com característica", d: "Cada etapa é em andamento, ganho ou perdido. É isso que move o lead para clientes, pede o motivo da perda e faz a conversão sair certa, com qualquer nome de etapa." },
+      { t: "Conversão por quem entrou", d: "O funil olha os leads que entraram no período e até onde chegaram. Dividir as vendas do mês pelos leads do mês mistura pessoas diferentes e engana." },
+      { t: "Google Sheets como base", d: "Para empresa pequena, a planilha do Google resolve sem custo de banco de dados, e os dados ficam com ela. Se já houver uma base, a tela continua a mesma e só muda a conexão." },
+    ],
+    bugs: [
+      { t: "Subir a planilha de novo duplicava negócios", d: "O cliente era reconhecido, mas o negócio entrava outra vez. Agora o app procura um negócio parecido da mesma pessoa e atualiza." },
+      { t: "O aviso na tela atrapalhava o funil", d: "A mensagem de confirmação cobria a área de soltar o cartão em Perdido. Ela passou a sumir enquanto a pessoa arrasta." },
+      { t: "Barras que não dava para comparar", d: "O texto ao lado mudava o espaço de cada barra, e valores diferentes pareciam iguais. Todas passaram a usar a mesma escala." },
+    ],
+    resultado: [
+      "Demonstração aberta, com 57 contatos e 63 negócios fictícios para mexer",
+      "Leitura de planilha em Excel ou CSV, com colunas em qualquer ordem",
+      "CNPJ validado, inclusive no formato novo, com letras",
+      "Versão em Google Sheets com e-mail e aviso diário montada e testada em simulação",
+    ],
+  },
+  {
     id: "anac",
     area: "engenharia",
     titulo: "Malha aérea brasileira",
