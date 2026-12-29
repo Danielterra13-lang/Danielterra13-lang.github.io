@@ -89,10 +89,11 @@ const PROJETOS = [
     ano: "2026",
     destaque: true,
     imagem: "img/fregues.jpg",
+    imagemExtra: "img/fregues-whatsapp.jpg",
     resumo:
       "Muita empresa pequena controla cliente em planilha e perde venda porque esqueceu de retornar. O Freguês recebe essa planilha, organiza leads e clientes e mostra quem chamar hoje, com a mensagem pronta.",
     numero: { valor: "0 duplicados", rotulo: "ao subir a mesma planilha de exemplo duas vezes: o app atualiza em vez de repetir" },
-    stack: ["JavaScript", "Google Apps Script", "Google Sheets", "IA (Claude e Gemini)", "SheetJS", "HTML/CSS"],
+    stack: ["JavaScript", "Google Apps Script", "Google Sheets", "Extensão de Chrome", "IA (Claude e Gemini)", "SheetJS", "HTML/CSS"],
     links: { demo: "fregues/" },
     cta: {
       titulo: "Seus clientes estão numa planilha?",
@@ -114,17 +115,20 @@ const PROJETOS = [
       { t: "Etapa com característica", d: "Cada etapa é em andamento, ganho ou perdido. É isso que move o lead para clientes, pede o motivo da perda e faz a conversão sair certa, com qualquer nome de etapa." },
       { t: "Conversão por quem entrou", d: "O funil olha os leads que entraram no período e até onde chegaram. Dividir as vendas do mês pelos leads do mês mistura pessoas diferentes e engana." },
       { t: "Google Sheets como base", d: "Para empresa pequena, a planilha do Google resolve sem custo de banco de dados, e os dados ficam com ela. Se já houver uma base, a tela continua a mesma e só muda a conexão." },
+      { t: "O WhatsApp entra por um painel ao lado", d: "Empresa pequena costuma usar o WhatsApp comum. Uma extensão de Chrome mostra o Freguês ao lado do WhatsApp Web: reconhece o lead pelo telefone, marca o próximo passo e salva as mensagens escolhidas. Ela só lê a conversa aberta, nunca envia nada." },
     ],
     bugs: [
       { t: "Subir a planilha de novo duplicava negócios", d: "O cliente era reconhecido, mas o negócio entrava outra vez. Agora o app procura um negócio parecido da mesma pessoa e atualiza." },
       { t: "O aviso na tela atrapalhava o funil", d: "A mensagem de confirmação cobria a área de soltar o cartão em Perdido. Ela passou a sumir enquanto a pessoa arrasta." },
       { t: "Barras que não dava para comparar", d: "O texto ao lado mudava o espaço de cada barra, e valores diferentes pareciam iguais. Todas passaram a usar a mesma escala." },
+      { t: "Assunto pessoal ia junto para a planilha", d: "No número comum, trabalho e família dividem a conversa. O painel salvava tudo do período. Agora as mensagens começam desmarcadas e só vai o que a pessoa escolher." },
     ],
     resultado: [
       "Demonstração aberta, com 57 contatos e 63 negócios fictícios para mexer",
       "Leitura de planilha em Excel ou CSV, com colunas em qualquer ordem",
       "CNPJ validado, inclusive no formato novo, com letras",
       "Versão em Google Sheets testada numa conta real: e-mail para o cliente e aviso diário para o vendedor funcionando",
+      "Painel no WhatsApp Web testado em conversa real: cria o lead, salva as mensagens marcadas e não repete ao salvar de novo",
     ],
   },
   {

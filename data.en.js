@@ -57,7 +57,7 @@ const EN = {
       categoria: "App · Sales",
       resumo: "Many small companies track customers in a spreadsheet and lose sales because someone forgot to follow up. Freguês takes that spreadsheet, organizes leads and customers, and shows who to contact today, with the message ready.",
       numero: { valor: "0 duplicates", rotulo: "when uploading the same sample spreadsheet twice: the app updates instead of repeating" },
-      stack: ["JavaScript", "Google Apps Script", "Google Sheets", "AI (Claude and Gemini)", "SheetJS", "HTML/CSS"],
+      stack: ["JavaScript", "Google Apps Script", "Google Sheets", "Chrome extension", "AI (Claude and Gemini)", "SheetJS", "HTML/CSS"],
       cta: { titulo: "Are your customers in a spreadsheet?", texto: "I adapt Freguês to your company: name, colors, sales stages, fields and messages. Tell me how you track your sales today." },
       contexto: "I have worked with CRM for years and keep seeing the same scene in small companies: the big tool is expensive or complicated, so everything goes back to the spreadsheet. It stores the names, but it doesn't tell you that a quote has been sitting for nine days. Freguês (Portuguese for \"regular customer\") is the middle ground: the essentials of a CRM without months of implementation. The demo uses a fictional woodworking shop, and you can change anything in it.",
       fluxo: [
@@ -74,17 +74,20 @@ const EN = {
         { t: "Every stage has a type", d: "Each stage is in progress, won or lost. That is what moves a lead to customers, asks for the loss reason and keeps conversion right, whatever the stage is called." },
         { t: "Conversion based on who came in", d: "The funnel looks at leads that came in during the period and how far they got. Dividing this month's sales by this month's leads mixes different people and misleads you." },
         { t: "Google Sheets as the database", d: "For a small company, Google Sheets does the job with no database cost, and the data stays with them. If there is already a database, the screen stays the same and only the connection changes." },
+        { t: "WhatsApp comes in through a side panel", d: "Small companies often use regular WhatsApp. A Chrome extension shows Freguês next to WhatsApp Web: it recognizes the lead by phone number, sets the next step and saves the messages you pick. It only reads the open conversation and never sends anything." },
       ],
       bugs: [
         { t: "Uploading the spreadsheet again duplicated deals", d: "The customer was recognized, but the deal was added again. Now the app looks for a similar deal from the same person and updates it." },
         { t: "The on-screen message got in the way of the pipeline", d: "The confirmation message covered the area for dropping a card into Lost. It now disappears while the person drags." },
         { t: "Bars that couldn't be compared", d: "The text next to each bar changed the space it had, so different values looked the same. All bars now share one scale." },
+        { t: "Personal messages ended up in the spreadsheet", d: "On a regular number, work and family share the same chat. The panel used to save everything in the period. Now messages start unchecked and only the ones you pick are saved." },
       ],
       resultado: [
         "Open demo with 57 fictional contacts and 63 deals to play with",
         "Reads Excel or CSV files with columns in any order",
         "Validates the Brazilian company tax ID (CNPJ), including the new format with letters",
         "Google Sheets version tested on a real account: customer emails and the daily alert to the salesperson both working",
+        "WhatsApp Web panel tested on a real conversation: it creates the lead, saves the checked messages and doesn't repeat them when you save again",
       ],
     },
     anac: {
