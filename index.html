@@ -49,7 +49,9 @@ p{margin:0}
 .nav a{text-decoration:none;padding:7px 12px;border-radius:7px;font-weight:500;font-size:14.5px;color:var(--muted)}
 .nav a:hover{color:var(--ink);background:var(--sunk)}
 .nav a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
-@media (max-width:560px){.top .wrap{gap:6px;padding-block:10px}.nav{margin-left:0;width:100%}.nav a{padding:6px 10px;font-size:14px}}
+#lang{font:500 14px var(--f-body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:7px;padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+#lang:hover{border-color:var(--accent)}
+@media (max-width:560px){.top .wrap{gap:6px;padding-block:10px}.nav{margin-left:0;width:100%;order:3}#lang{margin-left:auto}.nav a{padding:6px 10px;font-size:14px}}
 
 main{padding-block:44px 80px}
 .view[hidden]{display:none}
@@ -171,6 +173,7 @@ main{padding-block:44px 80px}
 .area-head p{color:var(--muted);font-size:15px}
 
 /* aplicativos */
+.app-lead+.app-lead{margin-top:22px}
 .app-lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;overflow:hidden}
 .app-lead .media{position:relative;background:var(--cover);min-height:300px}
 .app-lead .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
@@ -244,12 +247,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio"><i></i>Daniel Terra</a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#inicio" data-nav="inicio">Projetos</a>
-      <a href="#aplicativos" data-nav="aplicativos">Aplicativos</a>
-      <a href="#ferramentas" data-nav="ferramentas">Ferramentas</a>
-      <a href="#sobre" data-nav="sobre">Sobre mim</a>
+    <nav class="nav" aria-label="Seções" data-ta="aria-label">
+      <a href="#inicio" data-nav="inicio" data-t>Projetos</a>
+      <a href="#aplicativos" data-nav="aplicativos" data-t>Aplicativos</a>
+      <a href="#ferramentas" data-nav="ferramentas" data-t>Ferramentas</a>
+      <a href="#sobre" data-nav="sobre" data-t>Sobre mim</a>
     </nav>
+    <button id="lang" type="button"></button>
   </div>
 </header>
 
@@ -263,15 +267,55 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>Daniel Terra · Vespasiano, MG</span>
-    <span class="mono">HTML, CSS e JS puro · GitHub Pages</span>
+    <span data-t>Daniel Terra · Vespasiano, MG</span>
+    <span class="mono" data-t>HTML, CSS e JS puro · GitHub Pages</span>
   </div>
 </footer>
 
-<!-- mudou o data.js? troque o número do v= para o navegador não usar a versão guardada -->
-<script src="data.js?v=20261228b"></script>
+<!-- mudou o data.js ou o data.en.js? troque o número do v= para o navegador não usar a versão guardada -->
+<script src="data.js?v=20261228c"></script>
+<script src="data.en.js?v=20261228c"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
+
+/* ---------- idioma ----------
+   O português do data.js é a base. Em inglês, os textos do data.en.js entram por cima; o que faltar continua em português.
+   Ordem de escolha: ?lang= no link, última escolha da pessoa, idioma do navegador. */
+const BASE = JSON.parse(JSON.stringify({ PERFIL, AREAS, PROJETOS, FERRAMENTAS, SOBRE }));
+const copia = x => JSON.parse(JSON.stringify(x));
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "pt") return q;
+  try { const g = localStorage.getItem("lang"); if (g === "en" || g === "pt") return g; } catch {}
+  return /^pt/i.test(navigator.language || "pt") ? "pt" : "en";
+})();
+const T = t => LANG === "en" ? EN.ui[t] ?? t : t;
+function aplicaIdioma(){
+  const en = LANG === "en", b = copia(BASE);
+  Object.assign(PERFIL, b.PERFIL, en ? EN.perfil : {});
+  AREAS.forEach((a, i) => Object.assign(a, b.AREAS[i], en ? EN.areas[a.id] : {}));
+  PROJETOS.forEach((p, i) => {
+    const t = en ? EN.projetos[p.id] || {} : {};
+    Object.assign(p, b.PROJETOS[i], t);
+    if (t.linkExtra && p.links.extra) p.links.extra.rotulo = t.linkExtra;
+  });
+  FERRAMENTAS.forEach((c, i) => {
+    const t = en && EN.ferramentas[i];
+    Object.assign(c, b.FERRAMENTAS[i], t ? { categoria: t.categoria } : {});
+    if (t) c.itens.forEach((x, k) => x.contexto = t.contextos[k] || x.contexto);
+  });
+  Object.assign(SOBRE, b.SOBRE);
+  if (en){
+    const { gostos, ...resto } = EN.sobre;
+    Object.assign(SOBRE, resto);
+    SOBRE.gostos.forEach((g, i) => Object.assign(g, gostos[i]));
+  }
+  document.documentElement.lang = en ? "en" : "pt-BR";
+  document.querySelector("meta[name=description]").content = en ? EN.descricao : "Portfólio de Daniel Terra: planejamento comercial, dados, BI, automação e aplicativos.";
+  document.querySelectorAll("[data-t]").forEach(e => { e.dataset.pt ??= e.textContent; e.textContent = T(e.dataset.pt); });
+  document.querySelectorAll("[data-ta]").forEach(e => { e.dataset.pta ??= e.getAttribute(e.dataset.ta); e.setAttribute(e.dataset.ta, T(e.dataset.pta)); });
+  const bt = $("#lang"); bt.textContent = en ? "Português" : "English"; bt.lang = en ? "pt-BR" : "en";
+}
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ICON = {
   ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
@@ -295,7 +339,7 @@ function coverHTML(p){
 }
 function mediaHTML(p, cls){
   if (!p.imagem) return coverHTML(p);
-  return `<img src="${esc(p.imagem)}" alt="Print do projeto ${esc(p.titulo)}" loading="lazy" data-fallback="${esc(p.id)}">`;
+  return `<img src="${esc(p.imagem)}" alt="${T("Print do projeto")} ${esc(p.titulo)}" loading="lazy" data-fallback="${esc(p.id)}">`;
 }
 /* se a imagem não carregar, troca pela capa */
 document.addEventListener("error", e => {
@@ -317,7 +361,7 @@ function fmtFone(n){
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : d;
 }
 function photo(src, tag){
-  return `<div class="portrait"><img src="${esc(src)}" alt="Foto de Daniel Terra" data-ini>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</div>`;
+  return `<div class="portrait"><img src="${esc(src)}" alt="${T("Foto de Daniel Terra")}" data-ini>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</div>`;
 }
 
 /* ---------- início ---------- */
@@ -328,29 +372,29 @@ function renderInicio(){
     <div class="hero">
       <div>
         <div class="eyebrow">${esc(PERFIL.cargo)}</div>
-        <h1>Transformo dados em <em>decisões estratégicas</em>.</h1>
+        <h1>${T("Transformo dados em")} <em>${T("decisões estratégicas")}</em>.</h1>
         <p class="lead">${esc(PERFIL.resumo)}</p>
         <div class="btns">
-          <a class="btn primary" href="#projetos-lista">Ver projetos</a>
-          <a class="btn" href="#aplicativos">Ver aplicativos</a>
+          <a class="btn primary" href="#projetos-lista">${T("Ver projetos")}</a>
+          <a class="btn" href="#aplicativos">${T("Ver aplicativos")}</a>
           <a class="btn" href="${PERFIL.linkedin}" target="_blank" rel="noopener">LinkedIn ${ICON.ext}</a>
           <a class="btn" href="${PERFIL.github}" target="_blank" rel="noopener">GitHub ${ICON.ext}</a>
         </div>
         <div class="facts">
-          <div><b>${proj.length}</b><span>projetos de dados</span></div>
-          <div><b>${apps}</b><span>aplicativos</span></div>
-          <div><b>20+</b><span>dashboards em Power BI</span></div>
-          <div><b>14+</b><span>automações de ETL em Python</span></div>
+          <div><b>${proj.length}</b><span>${T("projetos de dados")}</span></div>
+          <div><b>${apps}</b><span>${T("aplicativos")}</span></div>
+          <div><b>20+</b><span>${T("dashboards em Power BI")}</span></div>
+          <div><b>14+</b><span>${T("automações de ETL em Python")}</span></div>
         </div>
       </div>
       ${photo(PERFIL.fotoIA)}
     </div>
     <div class="sec-head" id="projetos-lista">
-      <h2>Projetos</h2>
-      <p>Cada projeto tem a montagem completa: o problema, a arquitetura, as decisões e o que quebrou no caminho.</p>
+      <h2>${T("Projetos")}</h2>
+      <p>${T("Cada projeto tem a montagem completa: o problema, a arquitetura, as decisões e o que quebrou no caminho.")}</p>
     </div>
-    <div class="filters" role="group" aria-label="Filtrar por área">
-      ${[{ id: "Todos", nome: "Todos" }, ...AREAS].map(a => `<button class="chip" aria-pressed="${a.id === filtro}" data-cat="${a.id}">${esc(a.nome)}</button>`).join("")}
+    <div class="filters" role="group" aria-label="${T("Filtrar por área")}">
+      ${[{ id: "Todos", nome: T("Todos") }, ...AREAS].map(a => `<button class="chip" aria-pressed="${a.id === filtro}" data-cat="${a.id}">${esc(a.nome)}</button>`).join("")}
     </div>
     <div id="grid"></div>`;
   renderGrid();
@@ -371,7 +415,7 @@ const cardHTML = (p, big) => `
         <div class="stack">${p.stack.slice(0, 4).map(s => `<span>${esc(s)}</span>`).join("")}</div>
         <div class="foot">
           <div class="num"><b>${esc(p.numero.valor)}</b><span>${esc(p.numero.rotulo)}</span></div>
-          <span class="go">Ver montagem →</span>
+          <span class="go">${T("Ver montagem")} →</span>
         </div>
       </div>
     </a>`;
@@ -386,24 +430,23 @@ function renderGrid(){
 
 /* ---------- aplicativos ---------- */
 function renderAplicativos(){
-  const [lead, ...mais] = PROJETOS.filter(p => p.area === "app");
+  const apps = PROJETOS.filter(p => p.area === "app");
   $("#v-aplicativos").innerHTML = `
     <div class="sec-head" style="margin-top:0">
-      <div><div class="eyebrow">Aplicativos</div><h2 style="margin-top:10px">O que eu construí para resolver problema real</h2></div>
-      <p>Cada um nasceu de uma tarefa chata do dia a dia. Dá para testar com dados fictícios.</p>
+      <div><div class="eyebrow">${T("Aplicativos")}</div><h2 style="margin-top:10px">${T("O que eu construí para resolver problema real")}</h2></div>
+      <p>${T("Cada um nasceu de uma tarefa chata do dia a dia. Dá para testar com dados fictícios.")}</p>
     </div>
-    <article class="app-lead">
+    ${apps.map(lead => `<article class="app-lead">
       <div class="media">${mediaHTML(lead)}</div>
       <div class="body">
         <div class="mono" style="color:var(--accent)">${esc(lead.categoria)}</div>
         <h3>${esc(lead.titulo)}</h3>
         <p class="desc">${esc(lead.resumo)}</p>
         <div class="num"><b>${esc(lead.numero.valor)}</b><span>${esc(lead.numero.rotulo)}</span></div>
-        <div class="btns"><a class="btn primary" href="${esc(lead.links.demo)}">Abrir demonstração</a><a class="btn" href="#p-${lead.id}">Como foi feito</a></div>
+        <div class="btns"><a class="btn primary" href="${esc(lead.links.demo)}">${T("Abrir demonstração")}</a><a class="btn" href="#p-${lead.id}">${T("Como foi feito")}</a></div>
       </div>
-    </article>
-    <div class="apps-more"><h3 class="t">Outros aplicativos</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${mais.map(p => cardHTML(p)).join("")}</div></div>
-    ${contatoHTML(lead.cta)}`;
+    </article>`).join("")}
+    ${contatoHTML({ titulo: T("Quer um desses na sua empresa?"), texto: T("Eu adapto o aplicativo ao seu processo: nome, cores, campos e regras. Me conta como é a sua rotina hoje.") })}`;
   ligaCopiar("#v-aplicativos");
 }
 
@@ -416,11 +459,11 @@ function renderProjeto(id){
   const i = lista.indexOf(p), prev = lista[(i - 1 + lista.length) % lista.length], next = lista[(i + 1) % lista.length];
   const links = Object.entries(p.links).map(([k, v]) => {
     if (k === "extra") return `<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.rotulo)} ${ICON.ext}</a>`;
-    return `<a class="btn ${k === "dashboard" || k === "download" || k === "demo" ? "primary" : ""}" href="${esc(v)}" target="_blank" rel="noopener">${LINK_LABEL[k] || k} ${ICON.ext}</a>`;
+    return `<a class="btn ${k === "dashboard" || k === "download" || k === "demo" ? "primary" : ""}" href="${esc(v)}" target="_blank" rel="noopener">${T(LINK_LABEL[k] || k)} ${ICON.ext}</a>`;
   }).join("");
   const itens = (arr, cls) => `<div class="items">${arr.map(x => `<div class="item ${cls}"><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></div>`).join("")}</div>`;
   $("#v-projeto").innerHTML = `
-    <a class="back" href="#${app ? "aplicativos" : "inicio"}">${ICON.back} ${app ? "Todos os aplicativos" : "Todos os projetos"}</a>
+    <a class="back" href="#${app ? "aplicativos" : "inicio"}">${ICON.back} ${app ? T("Todos os aplicativos") : T("Todos os projetos")}</a>
     <div class="d-head">
       <div>
         <div class="eyebrow"><span style="color:var(--accent)">${esc(p.categoria)}</span> · ${esc(p.ano)}</div>
@@ -432,24 +475,24 @@ function renderProjeto(id){
     ${p.imagem ? `<div class="shot ${p.imagemFit === "contain" ? "contain" : ""}">${mediaHTML(p)}</div>` : ""}
     <div class="d-body">
       <div class="d-main">
-        <section><h2>Contexto</h2><p>${esc(p.contexto)}</p></section>
-        <section><h2>Como foi montado</h2>
+        <section><h2>${T("Contexto")}</h2><p>${esc(p.contexto)}</p></section>
+        <section><h2>${T("Como foi montado")}</h2>
           <ol class="flow">${p.fluxo.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
         </section>
-        ${p.decisoes.length ? `<section><h2>Decisões e por quê</h2>${itens(p.decisoes, "")}</section>` : ""}
-        ${p.bugs.length ? `<section><h2>O que quebrou e como resolvi</h2>${itens(p.bugs, "bug")}</section>` : ""}
-        ${p.imagemExtra ? `<figure class="shot" style="margin:0"><img src="${esc(p.imagemExtra)}" alt="Outra tela do projeto ${esc(p.titulo)}" loading="lazy" data-hide></figure>` : ""}
-        <section><h2>Resultado</h2><ul class="result">${p.resultado.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
+        ${p.decisoes.length ? `<section><h2>${T("Decisões e por quê")}</h2>${itens(p.decisoes, "")}</section>` : ""}
+        ${p.bugs.length ? `<section><h2>${T("O que quebrou e como resolvi")}</h2>${itens(p.bugs, "bug")}</section>` : ""}
+        ${p.imagemExtra ? `<figure class="shot" style="margin:0"><img src="${esc(p.imagemExtra)}" alt="${T("Outra tela do projeto")} ${esc(p.titulo)}" loading="lazy" data-hide></figure>` : ""}
+        <section><h2>${T("Resultado")}</h2><ul class="result">${p.resultado.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
       </div>
       <aside class="aside">
-        ${links ? `<div><h4 class="eyebrow">Links</h4><div class="btns">${links}</div></div>` : ""}${p.interno ? `<div class="interno"><h4 class="eyebrow">Projeto interno</h4><p>Feito para uma operação comercial real. O código e os dados não são públicos, então aqui fica a montagem e as decisões. Os detalhes técnicos eu mostro em entrevista.</p></div>` : ""}
+        ${links ? `<div><h4 class="eyebrow">Links</h4><div class="btns">${links}</div></div>` : ""}${p.interno ? `<div class="interno"><h4 class="eyebrow">${T("Projeto interno")}</h4><p>${T("Feito para uma operação comercial real. O código e os dados não são públicos, então aqui fica a montagem e as decisões. Os detalhes técnicos eu mostro em entrevista.")}</p></div>` : ""}
         <div><h4 class="eyebrow">Stack</h4><div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
       </aside>
     </div>
     ${p.cta ? contatoHTML(p.cta) : ""}
-    <nav class="pager" aria-label="Outros projetos">
-      <a href="#p-${prev.id}"><span class="eyebrow">← Anterior</span><b>${esc(prev.titulo)}</b></a>
-      <a href="#p-${next.id}"><span class="eyebrow">Próximo →</span><b>${esc(next.titulo)}</b></a>
+    <nav class="pager" aria-label="${T("Outros projetos")}">
+      <a href="#p-${prev.id}"><span class="eyebrow">← ${T("Anterior")}</span><b>${esc(prev.titulo)}</b></a>
+      <a href="#p-${next.id}"><span class="eyebrow">${T("Próximo")} →</span><b>${esc(next.titulo)}</b></a>
     </nav>`;
   if (p.cta) ligaCopiar("#v-projeto");
 }
@@ -458,8 +501,8 @@ function renderProjeto(id){
 function renderFerramentas(){
   $("#v-ferramentas").innerHTML = `
     <div class="sec-head" style="margin-top:0">
-      <div><div class="eyebrow">Ferramentas</div><h2 style="margin-top:10px">Com o que eu trabalho</h2></div>
-      <p>O que já usei de verdade no dia a dia, em operações B2B, B2C e B2G.</p>
+      <div><div class="eyebrow">${T("Ferramentas")}</div><h2 style="margin-top:10px">${T("Com o que eu trabalho")}</h2></div>
+      <p>${T("O que já usei de verdade no dia a dia, em operações B2B, B2C e B2G.")}</p>
     </div>
     <div class="tools">
       ${FERRAMENTAS.map(c => `
@@ -478,19 +521,19 @@ function renderFerramentas(){
 function contatoHTML(c){
   return `
     <div class="contact">
-      <div><h2>${esc(c ? c.titulo : "Vamos conversar")}</h2>${c ? `<p style="margin-top:8px;max-width:58ch;color:var(--muted)">${esc(c.texto)}</p>` : ""}<p class="mail" style="margin-top:8px">${esc(PERFIL.email)}</p>${PERFIL.whatsapp ? `<p class="mail" style="margin-top:4px">WhatsApp ${esc(fmtFone(PERFIL.whatsapp))}</p>` : ""}</div>
+      <div><h2>${esc(c ? c.titulo : T("Vamos conversar"))}</h2>${c ? `<p style="margin-top:8px;max-width:58ch;color:var(--muted)">${esc(c.texto)}</p>` : ""}<p class="mail" style="margin-top:8px">${esc(PERFIL.email)}</p>${PERFIL.whatsapp ? `<p class="mail" style="margin-top:4px">WhatsApp ${esc(fmtFone(PERFIL.whatsapp))}</p>` : ""}</div>
       <div class="btns">
-        ${PERFIL.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(PERFIL.whatsapp)}?text=${encodeURIComponent(PERFIL.whatsappMensagem || "")}" target="_blank" rel="noopener">${ICON.wa} Chamar no WhatsApp</a>` : ""}
-        <button class="btn copiar" type="button">${ICON.copy} Copiar e-mail</button>
-        <a class="btn ${c ? "primary" : ""}" href="${PERFIL.linkedin}" target="_blank" rel="noopener">${c ? "Quero isso na minha empresa" : "LinkedIn"} ${ICON.ext}</a>
+        ${PERFIL.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(PERFIL.whatsapp)}?text=${encodeURIComponent(PERFIL.whatsappMensagem || "")}" target="_blank" rel="noopener">${ICON.wa} ${T("Chamar no WhatsApp")}</a>` : ""}
+        <button class="btn copiar" type="button">${ICON.copy} ${T("Copiar e-mail")}</button>
+        <a class="btn ${c ? "primary" : ""}" href="${PERFIL.linkedin}" target="_blank" rel="noopener">${c ? T("Quero isso na minha empresa") : "LinkedIn"} ${ICON.ext}</a>
       </div>
     </div>`;
 }
 function ligaCopiar(view){
   $(view + " .copiar").addEventListener("click", async e => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(PERFIL.email); b.lastChild.textContent = " Copiado"; }
-    catch { const r = document.createRange(); r.selectNodeContents($(view + " .contact .mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.lastChild.textContent = " Selecionado, é só copiar"; }
+    try { await navigator.clipboard.writeText(PERFIL.email); b.lastChild.textContent = " " + T("Copiado"); }
+    catch { const r = document.createRange(); r.selectNodeContents($(view + " .contact .mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.lastChild.textContent = " " + T("Selecionado, é só copiar"); }
   });
 }
 
@@ -499,18 +542,18 @@ function renderSobre(){
   $("#v-sobre").innerHTML = `
     <div class="about">
       <div>
-        <div class="eyebrow">Sobre mim</div>
-        <h1>Oi, eu sou o Dani.</h1>
+        <div class="eyebrow">${T("Sobre mim")}</div>
+        <h1>${T("Oi, eu sou o Dani.")}</h1>
         <div class="txt">${SOBRE.texto.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       </div>
       <div class="photos">${photo(PERFIL.fotoPessoal)}</div>
     </div>
     <div class="blocks">
-      <section><h2>Por onde passei</h2><div class="places">${SOBRE.trajetoria.map(t => `<span>${esc(t)}</span>`).join("")}</div></section>
-      <section><h2>Formação</h2><ul class="list">${SOBRE.formacao.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
+      <section><h2>${T("Por onde passei")}</h2><div class="places">${SOBRE.trajetoria.map(t => `<span>${esc(t)}</span>`).join("")}</div></section>
+      <section><h2>${T("Formação")}</h2><ul class="list">${SOBRE.formacao.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
     </div>
     <section style="margin-top:56px">
-      <h2 style="font-size:22px;margin-bottom:14px">Do que eu gosto</h2>
+      <h2 style="font-size:22px;margin-bottom:14px">${T("Do que eu gosto")}</h2>
       <div class="likes">${SOBRE.gostos.map(g => `<div class="like"><div class="band ${esc(g.cor)}" aria-hidden="true">${LIKE_ICON[g.icone] || ""}</div><div class="txt2"><b>${esc(g.titulo)}</b><p>${esc(g.texto)}</p></div></div>`).join("")}</div>
     </section>
     ${contatoHTML()}`;
@@ -533,7 +576,15 @@ function route(){
   if (ancora) document.getElementById(ancora)?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
-renderInicio(); renderAplicativos(); renderFerramentas(); renderSobre();
+function tudo(){ aplicaIdioma(); renderInicio(); renderAplicativos(); renderFerramentas(); renderSobre(); }
+$("#lang").addEventListener("click", () => {
+  LANG = LANG === "en" ? "pt" : "en";
+  try { localStorage.setItem("lang", LANG); } catch {}
+  const u = new URL(location.href);
+  if (u.searchParams.has("lang")){ u.searchParams.set("lang", LANG); history.replaceState(null, "", u); }
+  const y = scrollY; tudo(); route(); window.scrollTo(0, y);
+});
+tudo();
 addEventListener("hashchange", route);
 route();
 </script>

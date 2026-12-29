@@ -2,6 +2,7 @@
   CONTEÚDO DO SITE
   Pra adicionar um projeto novo: copie um bloco de PROJETOS, troque os campos e salve.
   Pra adicionar uma ferramenta: inclua um item na categoria certa de FERRAMENTAS.
+  A versão em inglês fica no data.en.js, com os mesmos ids.
   Imagens ficam na pasta img/. Se "imagem" ficar vazio, o card usa uma capa automática.
 */
 
@@ -123,7 +124,7 @@ const PROJETOS = [
       "Demonstração aberta, com 57 contatos e 63 negócios fictícios para mexer",
       "Leitura de planilha em Excel ou CSV, com colunas em qualquer ordem",
       "CNPJ validado, inclusive no formato novo, com letras",
-      "Versão em Google Sheets com e-mail e aviso diário montada e testada em simulação",
+      "Versão em Google Sheets instalada numa conta real, com envio de e-mail para o cliente",
     ],
   },
   {
@@ -429,38 +430,6 @@ const PROJETOS = [
     ],
   },
   {
-    id: "gestao-revops",
-    area: "app",
-    titulo: "Gestão de ações de RevOps",
-    categoria: "Produto · Supabase",
-    ano: "2026",
-    destaque: false,
-    imagem: "img/gestao-revops.jpg",
-    resumo:
-      "Um banco Postgres servindo dois front-ends: um dashboard público só de leitura e um app mobile privado, com login por link mágico, para cadastrar e editar as ações do time.",
-    numero: { valor: "R$ 0", rotulo: "de infraestrutura por mês" },
-    stack: ["Supabase", "PostgreSQL", "RLS", "PWA", "HTML/JS", "GitHub Pages"],
-    links: {
-      dashboard: "https://danielterra13-lang.github.io/gestao-acoes-revops/revops-dashboard.html",
-      github: "https://github.com/Danielterra13-lang/gestao-acoes-revops",
-    },
-    contexto:
-      "Começou como um dashboard que eu usava de verdade no trabalho, lendo uma planilha. Planilha funciona até duas pessoas precisarem editar ao mesmo tempo ou alguém precisar ver o status sem poder mexer. Essa versão anonimizada refaz o sistema com banco relacional e controle de acesso.",
-    fluxo: ["App privado (escrita)", "Supabase com RLS", "Dashboard público (leitura)"],
-    decisoes: [
-      { t: "Regra de negócio no banco", d: "Tipo, etapa e status têm check constraint. Se a interface deixar passar um valor errado, o Postgres recusa." },
-      { t: "PWA em vez de app nativo", d: "Abre no celular, vai pra tela inicial e reaproveita a mesma stack do dashboard. Pra uso pessoal, nativo não se paga." },
-      { t: "Login sem senha", d: "Link mágico elimina toda a gestão de senha para um único usuário." },
-    ],
-    bugs: [
-      { t: "Política de escrita aberta demais", d: "A primeira versão liberava escrita para qualquer usuário autenticado. O security advisor do Supabase apontou: qualquer pessoa cria conta por link mágico. A política passou a travar pelo e-mail." },
-    ],
-    resultado: [
-      "CRUD completo no app privado",
-      "Problema real de segurança pego e corrigido antes de ir ao ar",
-    ],
-  },
-  {
     id: "feedback-cs",
     area: "automacao",
     titulo: "Painel de feedback de CS",
@@ -603,41 +572,6 @@ const PROJETOS = [
       "Tooltip que mostra o recorte do mês sem precisar clicar",
     ],
   },
-  {
-    id: "app-vendas",
-    area: "app",
-    titulo: "Aplicativo de vendas",
-    categoria: "App · Python",
-    ano: "2026",
-    destaque: false,
-    imagem: "img/app-vendas.jpg",
-    imagemFit: "contain",
-    resumo:
-      "App de registro de vendas em Python com Kivy, sincronizando com Firebase pela API REST, funcionando offline e com APK Android gerado automaticamente pelo GitHub Actions.",
-    numero: { valor: "APK", rotulo: "pronto para baixar" },
-    stack: ["Python", "Kivy", "Firebase", "REST", "GitHub Actions", "Docker"],
-    links: {
-      download: "https://github.com/Danielterra13-lang/aplicativo-vendas-kivy/releases/latest",
-      github: "https://github.com/Danielterra13-lang/aplicativo-vendas-kivy",
-    },
-    contexto:
-      "Partiu de um exercício de curso e foi reconstruído com arquitetura, persistência remota e identidade visual próprias. É o projeto que mostra entrega de produto de ponta a ponta, e a base para o próximo: um pipeline analítico em cima desses dados de venda.",
-    fluxo: ["App (Kivy)", "Cache local (JSON)", "Firebase Realtime DB", "KPIs no app"],
-    decisoes: [
-      { t: "Firebase por REST puro, sem SDK", d: "O SDK não tem build para todas as plataformas e HTTP puro é muito mais fácil de debugar." },
-      { t: "Camadas separadas", d: "Bootstrap, layout, lógica de tela e dados em arquivos diferentes. Deu pra iterar sem quebrar o resto." },
-      { t: "Build Android sem máquina virtual", d: "O curso pedia VirtualBox. Aqui o APK sai de uma imagem Docker rodando no GitHub Actions." },
-    ],
-    bugs: [
-      { t: "Perda de dados entre dispositivos", d: "O app gravava a coleção inteira a partir da memória local e apagava o que só existia no servidor. Passou a gravar registro por registro." },
-      { t: "Firebase devolvendo array com null", d: "Com chaves numéricas sequenciais o nó vira lista com buracos. Uma função normaliza os dois formatos." },
-      { t: "Race condition no Kivy", d: "A primeira tela disparava antes dos ids existirem. Entrou checagem e reagendamento para o próximo frame." },
-    ],
-    resultado: [
-      "Funciona sem internet e sincroniza depois",
-      "APK publicado como release no GitHub",
-    ],
-  },
 ];
 
 const FERRAMENTAS = [
@@ -673,7 +607,7 @@ const FERRAMENTAS = [
       { nomes: ["Python"], contexto: "pandas, APIs e ETL. Mais de 14 automações com dados públicos de educação." },
       { nomes: ["BigQuery", "dbt"], contexto: "Warehouse e transformação em camadas." },
       { nomes: ["Supabase", "Firebase"], contexto: "Banco, autenticação e Row Level Security para apps pequenos." },
-      { nomes: ["GitHub Actions"], contexto: "Agendamento de pipelines e build de APK." },
+      { nomes: ["GitHub Actions"], contexto: "Agendamento de pipelines e builds." },
     ],
   },
   {
