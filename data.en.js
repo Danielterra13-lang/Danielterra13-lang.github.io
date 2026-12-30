@@ -22,7 +22,7 @@ const EN = {
       categoria: "App · Finance",
       resumo: "A payment receipt is not money in the bank. Canhoto reads screenshots, photos and PDFs of payments with AI, matches them against open invoices and the bank statement, and leaves people only what needs a decision.",
       numero: { valor: "221 of 222", rotulo: "payments recorded in the test, all with the right date, amount and payer" },
-      stack: ["JavaScript", "AI (Claude)", "OFX and CSV", "SheetJS", "PDF.js", "HTML/CSS"],
+      stack: ["JavaScript", "AI (Claude and Gemini)", "Google Apps Script", "Google Sheets", "OFX and CSV", "SheetJS", "PDF.js", "HTML/CSS"],
       cta: { titulo: "Does your company check payments by hand?", texto: "I adapt Canhoto to your process: bank, invoice spreadsheet and rules. Tell me what your routine looks like today." },
       contexto: "Small companies in Brazil get payment receipts over WhatsApp, as screenshots, photos and PDFs. Someone opens them one by one, types them into a spreadsheet and marks the sale as paid, often without checking the bank. That is how scheduled transfers, repeated receipts and fake ones slip through. The app grew out of the Aurora project, a fictional distributor with 230 receipts, and the demo uses only made-up data.",
       fluxo: [
@@ -38,12 +38,13 @@ const EN = {
         { t: "Statement file instead of a bank integration", d: "Most banks export OFX and CSV, which cost nothing and require no password. A direct integration brings contracts, cost and data liability, so it only comes in if a client needs it." },
         { t: "\"No\" is different from \"I don't know\"", d: "With no statement for the period, the payment is marked \"no statement\". And a payment made at the end of the month may land in the next one, so the app looks up to three days ahead." },
         { t: "What doesn't match stays out", d: "Statements include redemptions, refunds and transfers between own accounts. Only credits that match a receipt come in. The rest goes to a separate list for the person to choose from." },
-        { t: "Everything in the browser", d: "Invoices, statement and entries stay on the user's computer. Only the image goes to the AI. That works well to validate the idea; for a team, the next step is login and a database." },
+        { t: "In a company, the data stays in its own spreadsheet", d: "The installed version runs on the company's own Google account: the spreadsheet holds invoices and payments, Drive holds the attachments, and the AI key is theirs. No server of mine in between. The demo runs only in the browser." },
       ],
       bugs: [
         { t: "Invoice linked to the wrong customer", d: "Two payments of R$1,890.00, and the app suggested another customer's invoice. Now the amount alone is not enough: the date has to be close, and the screen says it is a guess." },
         { t: "Dozens of strange entries from a real statement", d: "In the first test with a real account, every credit became a customer payment, with masked tax IDs and bank names mixed in. I separated what is a customer from what isn't and started extracting only the name." },
         { t: "Invisible characters in the transaction code", d: "36 codes came with a space that doesn't show on screen. Two identical codes looked different and the duplicate check could fail. The code is now cleaned before comparing." },
+        { t: "Running out of credit looked like a bad file", d: "On the first reading inside Google, every file failed with \"couldn't read this file\". The real reason was different: the AI account was out of credit. Now the screen states the cause and stops the queue right away." },
         { t: "One receipt was left out without warning", d: "It only showed up when I compared against the answer key, line by line. The app now keeps any unread file on screen and says how many are missing." },
       ],
       resultado: [
@@ -51,6 +52,8 @@ const EN = {
         "In all 221, date, amount and payer matched the verified spreadsheet",
         "Five customers with differently spelled names identified and merged",
         "Full cycle also tested with a real instant payment (Pix) and a real statement",
+        "Google Sheets version tested on a real account with Gemini: 6 of 6 fictional receipts read correctly and payments saved to the spreadsheet",
+        "Measured reading cost: less than a tenth of a US cent per receipt",
       ],
     },
     fregues: {

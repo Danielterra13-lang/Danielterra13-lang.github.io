@@ -45,7 +45,7 @@ const PROJETOS = [
     resumo:
       "Comprovante não é dinheiro na conta. O Canhoto lê prints, fotos e PDFs de pagamento com IA, cruza com as notas em aberto e com o extrato do banco, e deixa para a pessoa só o que precisa de decisão.",
     numero: { valor: "221 de 222", rotulo: "pagamentos lançados no teste, todos com data, valor e pagador certos" },
-    stack: ["JavaScript", "IA (Claude)", "OFX e CSV", "SheetJS", "PDF.js", "HTML/CSS"],
+    stack: ["JavaScript", "IA (Claude e Gemini)", "Google Apps Script", "Google Sheets", "OFX e CSV", "SheetJS", "PDF.js", "HTML/CSS"],
     links: { demo: "canhoto/" },
     cta: {
       titulo: "Sua empresa confere pagamento na mão?",
@@ -66,12 +66,13 @@ const PROJETOS = [
       { t: "Arquivo do extrato em vez de integração bancária", d: "OFX e CSV todo banco costuma ter, não custam nada e não pedem senha. Integração direta traz contrato, custo e responsabilidade com dado, então só entra se um cliente precisar." },
       { t: "\"Não\" é diferente de \"não sei\"", d: "Se não há extrato do período, o pagamento fica como \"sem extrato\". E o que foi pago no fim do mês pode cair no seguinte, então o app procura até três dias depois." },
       { t: "O que não combina fica de fora", d: "O extrato tem resgate, estorno e transferência própria. Só entra o crédito que bate com um comprovante. O resto aparece numa lista separada para a pessoa escolher." },
-      { t: "Tudo no navegador", d: "Notas, extrato e lançamentos ficam no computador de quem usa. Só a imagem vai para a IA. Serve bem para validar a ideia; para equipe, o próximo passo é login e banco de dados." },
+      { t: "Na empresa, os dados ficam na planilha dela", d: "A versão instalada roda na conta Google da própria empresa: a planilha guarda as notas e as baixas, o Drive guarda os anexos e a chave da IA é dela. Sem servidor meu no meio. A demonstração funciona só no navegador." },
     ],
     bugs: [
       { t: "Nota ligada ao cliente errado", d: "Dois pagamentos de R$ 1.890,00 e o app sugeriu a nota de outro cliente. Agora o valor sozinho não basta: a data precisa ser próxima e a tela avisa que é palpite." },
       { t: "Dezenas de lançamentos estranhos no extrato real", d: "No primeiro teste com uma conta de verdade, todas as entradas viraram pagamento de cliente, com CPF mascarado e nome do banco junto. Separei o que é cliente do que não é e passei a extrair só o nome." },
       { t: "Caracteres invisíveis no código da transação", d: "36 códigos vieram com um espaço que não aparece na tela. Dois códigos iguais pareciam diferentes e a checagem de repetidos podia falhar. Hoje o código é limpo antes de comparar." },
+      { t: "Falta de crédito parecia arquivo ruim", d: "Na primeira leitura no Google, todos os arquivos falharam com \"não consegui ler\". O motivo era outro: a conta da IA estava sem crédito. Agora a tela diz a causa e para a fila na hora." },
       { t: "Um comprovante ficou de fora sem aviso", d: "Só apareceu quando comparei com o gabarito, linha por linha. O app agora mantém na tela qualquer arquivo que não foi lido e avisa quantos faltam." },
     ],
     resultado: [
@@ -79,6 +80,8 @@ const PROJETOS = [
       "Nos 221, data, valor e pagador bateram com a planilha conferida",
       "Cinco clientes com nome escrito de outro jeito identificados e unificados",
       "Ciclo completo testado também com um Pix e um extrato reais",
+      "Versão em Google Sheets testada numa conta real com o Gemini: 6 de 6 comprovantes fictícios lidos certos e baixas gravadas na planilha",
+      "Custo medido da leitura: menos de um décimo de centavo de dólar por comprovante",
     ],
   },
   {

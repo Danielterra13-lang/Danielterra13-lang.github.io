@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Freguês CRM</title>
-<meta name="claude:search" content="CRM simples para pequenas empresas que controlam clientes em planilha, com dados de uma marcenaria fictícia. A pessoa vê quem chamar hoje, com mensagem para WhatsApp ou e-mail, arrasta negócios no funil, cria etapas de andamento, ganho e perda, separa leads de clientes, sobe a planilha antiga, define proprietários e vê conversão por etapa, ciclo e previsão. Visual ipê-roxo e amarelo. Também chamado de funil de vendas ou gestão de clientes.">
+<title>Freguês · demonstração</title>
+<meta name="description" content="CRM simples para empresa pequena que controla clientes em planilha. Demonstração com dados fictícios.">
+<meta property="og:type" content="website"><meta property="og:title" content="Freguês: quem você precisa chamar hoje"><meta property="og:description" content="CRM simples para empresa pequena que controla clientes em planilha. Demonstração com dados fictícios."><meta property="og:image" content="https://danielterra13-lang.github.io/img/fregues.jpg"><meta property="og:url" content="https://danielterra13-lang.github.io/fregues/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Figtree:wght@400..700&display=swap">
 <style>
@@ -109,14 +110,23 @@ if(!S?.c||!S?.d||!S?.cfg?.etapas?.length)S=exemplo();else{const velho=S.ex&&(!S.
 if(DEMO){const q=new URLSearchParams(location.search),t=k=>(q.get(k)||'').slice(0,40).trim();if(t('empresa'))S.cfg.empresa=t('empresa');for(const k of['cor','destaque']){const c='#'+t(k).replace('#','');if(hexOk(c))S.cfg[k]=c}if(RAMOS[t('ramo')])S.cfg.etapas=etapasDe(RAMOS[t('ramo')])}
 // No servidor vai só o que mudou. Se outra pessoa gravou antes, a tela recarrega em vez de apagar o trabalho dela.
 const partes=()=>({cfg:S.cfg,us:S.us,n:S.n,c:S.c.map(c=>({...c,_s:ehCli(c.id)?'Cliente':'Lead'})),d:S.d.map(d=>({...d,_c:cli(d.c)?.n||'',_e:etapa(d).n,_u:nu(d.vd),h:undefined,pd:d.px?.d||'',pt:d.px?.t||''})),h:S.d.flatMap(d=>(d.h||[]).map((x,i)=>({d:d.id,e:x.e,de:x.de,_n:S.cfg.etapas.find(z=>z.id===x.e)?.n||'',_a:d.h[i+1]?.de||'',_c:cli(d.c)?.n||''}))),a:S.a.map(a=>({...a,_c:cli(a.c)?.n||''}))});
-let vG=G?.versao,antG=null,tG=0,gravando=false;const foto=()=>{const p=partes(),o={};for(const k in p)o[k]=JSON.stringify(p[k]);return o},stG=(m,ruim)=>{const e=$('st');e.hidden=!m;e.textContent=m;e.style.fontWeight=ruim?'700':''},mudou=()=>{const f=foto();return Object.keys(f).filter(k=>f[k]!==antG[k])};
+let vG=G?.versao,antG=null,baseG=null,tG=0,gravando=false;const foto=()=>{const p=partes(),o={};for(const k in p)o[k]=JSON.stringify(p[k]);return o},stG=(m,ruim)=>{const e=$('st');e.hidden=!m;e.textContent=m;e.style.fontWeight=ruim?'700':''},mudou=()=>{const f=foto();return Object.keys(f).filter(k=>f[k]!==antG[k])};
 // Espera tudo ir para a planilha antes de pedir algo que depende do que acabou de ser salvo
 async function descarrega(){for(let i=0;i<40&&pendente();i++){if(!gravando)await envia();else await new Promise(r=>setTimeout(r,250))}if(pendente())throw Error('Não consegui salvar na planilha. Tente de novo.')}
+// Duas mudanças ao mesmo tempo (outra pessoa, o painel do WhatsApp ou a própria planilha): junta as duas, cadastro por cadastro.
+// Só devolve null quando os dois lados mexeram no mesmo item; aí a tela recarrega e avisa.
+const CMP={c:c=>[c.n,c.tp,c.doc,c.ct,c.t,c.e,c.o,c.obs,c.cr,c.jun,Object.entries(c.x||{}).filter(z=>z[1]).sort()],d:d=>[d.c,d.t,+d.v||0,d.o,d.vd,d.cr,d.mv,d.et,d.st,d.fim,d.mot,d.px?[d.px.d,d.px.t]:0,(d.h||[]).map(h=>[h.e,h.de])],a:a=>[a.c,a.d,a.dt,a.t],us:u=>[u.n,u.e,!!u.av]};
+function juntaS(b,m,t){const r={...t,cfg:{...t.cfg},n:Math.max(m.n||0,t.n||0)},J=x=>x===undefined?'':JSON.stringify(x);
+ for(const k of new Set([...Object.keys(b.cfg),...Object.keys(m.cfg)])){const B=J(b.cfg[k]),M=J(m.cfg[k]),T=J(t.cfg[k]);if(M===B||M===T)continue;if(T!==B)return null;r.cfg[k]=m.cfg[k]}
+ for(const k in CMP){const f=x=>x?JSON.stringify(CMP[k](x).map(z=>z||'')):'',mp=l=>new Map(l.map(x=>[x.id,x])),B=mp(b[k]),M=mp(m[k]),T=mp(t[k]);for(const i of new Set([...B.keys(),...M.keys()])){const p=f(B.get(i)),q=f(M.get(i)),w=f(T.get(i));if(q===p||q===w)continue;if(w!==p)return null;M.has(i)?T.set(i,M.get(i)):T.delete(i)}r[k]=[...T.values()]}
+ const cs=new Set(r.c.map(c=>c.id)),us=new Set(r.us.map(u=>u.id)),es=new Set(r.cfg.etapas.map(e=>e.id));
+ return r.d.some(d=>!cs.has(d.c)||!es.has(d.et)||(d.vd&&!us.has(d.vd)))||r.a.some(a=>!cs.has(a.c))?null:r}
+function conflito(x){const t=montaS(x.estado),j=baseG&&juntaS(JSON.parse(baseG),S,t);if(!j)return recebe(x,'Este mesmo item mudou em outro lugar. Atualizei a tela: confira e refaça a última ação.');S=t;antG=foto();baseG=JSON.stringify(t);S=j;vG=x.versao;U=[];if(!dlg.open&&tab!=='ajustes')draw();else tema();tG=setTimeout(envia,50)}
 function recebe(x,m){S=montaS(x.estado);vG=x.versao;antG=null;U=[];if(dlg.open)dlg.close();draw();if(m)toast(m)}
-async function envia(){clearTimeout(tG);if(gravando){tG=setTimeout(envia,400);return}const f=foto(),m={};for(const k in f)if(f[k]!==antG[k])m[k]=JSON.parse(f[k]);if(!Object.keys(m).length)return stG('Salvo na planilha.');gravando=true;try{const x=await srv('salvar',vG,JSON.stringify(m));if(x.conflito){recebe(x,'Outra pessoa mudou os dados. Atualizei a tela: confira e refaça a última ação.');stG('')}else{vG=x.versao;antG=f;stG('Salvo na planilha.')}}catch(e){stG('Não consegui salvar. Vou tentar de novo em 10 segundos.',1);tG=setTimeout(envia,10000)}finally{gravando=false}}
+async function envia(){clearTimeout(tG);if(gravando){tG=setTimeout(envia,400);return}const f=foto(),m={};for(const k in f)if(f[k]!==antG[k])m[k]=JSON.parse(f[k]);if(!Object.keys(m).length)return stG('Salvo na planilha.');const sn=JSON.stringify(S);gravando=true;try{const x=await srv('salvar',vG,JSON.stringify(m));if(x.conflito){stG('');conflito(x)}else{vG=x.versao;antG=f;baseG=sn;stG('Salvo na planilha.')}}catch(e){stG('Não consegui salvar. Vou tentar de novo em 10 segundos.',1);tG=setTimeout(envia,10000)}finally{gravando=false}}
 const pendente=()=>!antG||gravando||mudou().length>0;
 if(G)document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||pendente()||dlg.open||tab==='ajustes')return;try{const v=await srv('versaoAtual');if(v.versao!==vG){const x=await srv('carregar');if(!pendente()&&!dlg.open)recebe(x,'Dados atualizados.')}}catch(e){}});
-const grava=()=>{if(G){if(!antG){antG=foto();return}clearTimeout(tG);if(mudou().length||gravando){stG('Salvando…');tG=setTimeout(envia,700)}return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const grava=()=>{if(G){if(!antG){antG=foto();baseG=JSON.stringify(S);return}clearTimeout(tG);if(mudou().length||gravando){stG('Salvando…');tG=setTimeout(envia,700)}return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const marca=()=>{U.push(JSON.stringify(S));if(U.length>25)U.shift();S.mex=1},id=p=>p+Date.now().toString(36)+(++S.n);
 let tt;function toast(m,des){const t=$('toast');t.textContent=m;if(des){const b=document.createElement('button');b.textContent='Desfazer';b.dataset.a='undo';t.append(b)}try{t.hidePopover();t.showPopover()}catch(e){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},6000)}
 
