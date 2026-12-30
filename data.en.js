@@ -93,6 +93,38 @@ const EN = {
         "WhatsApp Web panel tested on a real conversation: it creates the lead, saves the checked messages and doesn't repeat them when you save again",
       ],
     },
+    ronda: {
+      categoria: "App · Operations",
+      resumo: "Was the kitchen opened properly? Did anyone clean the restrooms this afternoon? Ronda replaces the paper on the wall with a QR code: the team does the routine on their phones, with photos, and the manager sees what was done, what is late and what went wrong.",
+      numero: { valor: "1 QR code", rotulo: "per routine: the team points a phone at it and gets going, with no account or password" },
+      stack: ["JavaScript", "QR code", "Phone camera", "HTML/CSS"],
+      cta: { titulo: "Does your team follow routines on paper?", texto: "I adapt Ronda to your company: places, times, items, limits and colors. Tell me which routines you need to keep track of." },
+      contexto: "Restaurants, clinics, gyms, shops and condos have routines that must happen every day, and the control is usually a sheet signed all at once or a question in the WhatsApp group. The problem only shows up when a customer complains or the fridge stops. The demo (in Portuguese) uses a fictional restaurant with seven routines and 14 days of history, and you can change anything in it.",
+      fluxo: [
+        "Manager creates the routine: items, place, days and deadline",
+        "QR code printed and posted on site",
+        "Team member scans it and picks their name",
+        "Each item: done, photo or number",
+        "A problem or an out-of-range number alerts the manager on the dashboard",
+        "14-day history: on time, late and not done",
+      ],
+      decisoes: [
+        { t: "No account for the person doing the work", d: "If people have to remember a password in the middle of a shift, they go back to paper. The QR code opens the right routine. The trade-off: the name comes from a list, so it doesn't prove who did it. When proof is needed, the answer is a short PIN per person." },
+        { t: "The first sentence says what is wrong", d: "The dashboard opens with \"Afternoon restrooms: 20 minutes late\", not with a chart. Someone in a rush reads one line and knows where to go." },
+        { t: "An out-of-range number becomes a problem by itself", d: "If the fridge limit is 5 °C and someone types 7.8 °C, the app doesn't wait for them to notice. It asks what they saw and records it. Each company sets its own limits." },
+        { t: "A problem only closes with a solution", d: "Marking it as solved requires saying what was done. Over time, that becomes the maintenance history nobody had." },
+      ],
+      bugs: [
+        { t: "A tap could get lost", d: "After typing a temperature, the screen was redrawn right when the next tap came. Now only that item's warning changes and everything else stays put." },
+        { t: "Cramped tabs on the phone", d: "In the small-screen test, the tab names ran into each other. They now scroll sideways." },
+      ],
+      resultado: [
+        "Open demo with 7 fictional routines and 14 days of history to play with",
+        "Routine builder with three item types: done, photo and number with limits",
+        "Sheet with the QR code ready to print",
+        "Next step: a Google Sheets version, so what is done on the phone reaches the company dashboard. In the demo, each device keeps its own data",
+      ],
+    },
     anac: {
       titulo: "Brazilian air network",
       categoria: "Data engineering",

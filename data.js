@@ -135,6 +135,51 @@ const PROJETOS = [
     ],
   },
   {
+    id: "ronda",
+    area: "app",
+    titulo: "Ronda",
+    categoria: "App · Operação",
+    ano: "2026",
+    destaque: true,
+    imagem: "img/ronda.jpg",
+    imagemExtra: "img/ronda-equipe.jpg",
+    resumo:
+      "Abriram a cozinha direito? Limparam o banheiro da tarde? O Ronda troca o papel na parede por um QR code: a equipe faz a rotina pelo celular, com foto, e o responsável vê o que foi feito, o que atrasou e o que deu problema.",
+    numero: { valor: "1 QR code", rotulo: "por rotina: a equipe aponta o celular e faz, sem criar conta nem senha" },
+    stack: ["JavaScript", "QR code", "Câmera do celular", "HTML/CSS"],
+    links: { demo: "ronda/" },
+    cta: {
+      titulo: "Sua equipe segue rotina no papel?",
+      texto: "Eu adapto o Ronda à sua empresa: lugares, horários, itens, limites e cores. Me conta quais rotinas você precisa acompanhar.",
+    },
+    contexto:
+      "Restaurante, clínica, academia, loja e condomínio têm rotinas que precisam acontecer todo dia, e o controle costuma ser um papel assinado de uma vez só ou uma pergunta no grupo do WhatsApp. O problema só aparece quando o cliente reclama ou a geladeira para. A demonstração usa um restaurante fictício, com sete rotinas e 14 dias de histórico, e dá para mexer em tudo.",
+    fluxo: [
+      "Responsável cria a rotina: itens, lugar, dias e hora limite",
+      "QR code impresso e colado no lugar",
+      "Equipe aponta o celular e escolhe o nome",
+      "Cada item: feito, foto ou número",
+      "Problema ou número fora do limite avisa o responsável no painel",
+      "Histórico de 14 dias: no prazo, com atraso e não feita",
+    ],
+    decisoes: [
+      { t: "Sem conta para quem faz", d: "Se a pessoa precisar lembrar senha no meio do serviço, ela volta para o papel. O QR code já abre a rotina certa. O custo dessa escolha: o nome vem de uma lista, então não prova quem fez. Para quem precisa de prova, o caminho é uma senha curta por pessoa." },
+      { t: "A primeira frase diz o que está errado", d: "O painel abre com \"Banheiros da tarde: 20 minutos de atraso\", e não com um gráfico. Quem está na correria lê uma linha e já sabe para onde ir." },
+      { t: "Número fora do limite vira problema sozinho", d: "Se o limite da geladeira é 5 °C e alguém anota 7,8 °C, o app não espera a pessoa perceber. Pede o que ela viu e registra. Os limites são definidos por cada empresa." },
+      { t: "Problema só sai com solução", d: "Marcar como resolvido exige dizer o que foi feito. Com o tempo, isso vira o histórico de manutenção que ninguém tinha." },
+    ],
+    bugs: [
+      { t: "O toque no botão podia se perder", d: "Depois de digitar a temperatura, a tela era redesenhada bem na hora do toque seguinte. Agora só o aviso daquele item muda, e o resto fica parado." },
+      { t: "Abas espremidas no celular", d: "No teste em tela pequena, os nomes das abas grudavam uns nos outros. Passaram a rolar de lado." },
+    ],
+    resultado: [
+      "Demonstração aberta, com 7 rotinas e 14 dias de histórico fictícios para mexer",
+      "Criação de rotina com três tipos de item: feito, foto e número com limite",
+      "Folha com QR code pronta para imprimir",
+      "Próximo passo: versão em Google Sheets, para o que é feito no celular chegar ao painel da empresa. Na demonstração, cada aparelho guarda os próprios dados",
+    ],
+  },
+  {
     id: "anac",
     area: "engenharia",
     titulo: "Malha aérea brasileira",
