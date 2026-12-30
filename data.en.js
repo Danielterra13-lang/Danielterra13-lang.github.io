@@ -116,6 +116,7 @@ const EN = {
       ],
       bugs: [
         { t: "A tap could get lost", d: "After typing a temperature, the screen was redrawn right when the next tap came. Now only that item's warning changes and everything else stays put." },
+        { t: "Opening the camera erased the answers", d: "On the phone, the photo opened another app, and the page could be discarded and come back blank. Now the camera opens inside the page and every answer is kept as a draft." },
         { t: "Cramped tabs on the phone", d: "In the small-screen test, the tab names ran into each other. They now scroll sideways." },
       ],
       resultado: [

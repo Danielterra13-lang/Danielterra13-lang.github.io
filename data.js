@@ -170,6 +170,7 @@ const PROJETOS = [
     ],
     bugs: [
       { t: "O toque no botão podia se perder", d: "Depois de digitar a temperatura, a tela era redesenhada bem na hora do toque seguinte. Agora só o aviso daquele item muda, e o resto fica parado." },
+      { t: "Abrir a câmera apagava o que já estava preenchido", d: "No celular, a foto abria outro aplicativo, a página podia ser descartada e voltava em branco. Agora a câmera abre dentro da própria página e cada resposta fica guardada como rascunho." },
       { t: "Abas espremidas no celular", d: "No teste em tela pequena, os nomes das abas grudavam uns nos outros. Passaram a rolar de lado." },
     ],
     resultado: [
