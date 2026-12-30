@@ -142,7 +142,7 @@ const PROJETOS = [
     ano: "2026",
     destaque: true,
     imagem: "img/ronda.jpg",
-    imagemExtra: "img/ronda-equipe.jpg",
+    imagemExtra: "img/ronda-equipe-2.jpg",
     resumo:
       "Abriram a cozinha direito? Limparam o banheiro da tarde? O Ronda troca o papel na parede por um QR code: a equipe faz a rotina pelo celular, com foto, e o responsável vê o que foi feito, o que atrasou e o que deu problema.",
     numero: { valor: "1 QR code", rotulo: "por rotina: a equipe aponta o celular e faz, sem criar conta nem senha" },
